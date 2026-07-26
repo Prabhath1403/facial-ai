@@ -1,0 +1,34 @@
+import os
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    GEMINI_API_KEY: str = "your-gemini-api-key-here"
+    GEMINI_MODEL: str = "gemini-3-flash-preview"
+
+    MODEL_PATH: str = "best_model.pth"
+    CONFIDENCE_THRESHOLD: float = 0.6
+
+    # System Design Rate Limiting
+    RATE_LIMIT_REQUESTS_PER_MINUTE: int = 15
+    RATE_LIMIT_WINDOW_SECONDS: int = 60
+
+    # Supabase Integration
+    SUPABASE_URL: str = ""
+    SUPABASE_KEY: str = ""
+    SUPABASE_TABLE: str = "products"
+
+    # Class names that trigger the hard-coded escalation bypass
+    ESCALATION_CLASSES: list[str] = ["malignant"]
+
+    HOST: str = "0.0.0.0"
+    PORT: int = 8000
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+
+settings = Settings()

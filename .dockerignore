@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+*.db
+skincare_chatbot.db
+.git/
+.gitignore
+skincare_chatbot_plan.md
+test_backend.py

@@ -1,0 +1,46 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+.env/
+
+# Model Checkpoints & Large Binaries
+*.pth
+*.pt
+*.onnx
+=0.9.0
+
+# Database & Storage
+*.db
+*.sqlite
+*.sqlite3
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Distribution & Build
+dist/
+build/
+*.egg-info/
+
+# Log Files
+*.log
