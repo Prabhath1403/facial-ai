@@ -68,6 +68,10 @@ GEMINI_MODEL=gemini-3-flash-preview
 MODEL_PATH=best_model.pth
 CONFIDENCE_THRESHOLD=0.6
 
+# Optional Hugging Face Auto-Download (If best_model.pth is not present locally)
+HF_MODEL_REPO=Prabhath1403/auraderm-efficientnetv2
+HF_MODEL_FILENAME=best_model.pth
+
 # 3. Rate Limiting Settings
 RATE_LIMIT_REQUESTS_PER_MINUTE=15
 RATE_LIMIT_WINDOW_SECONDS=60

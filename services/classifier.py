@@ -24,6 +24,20 @@ class SkinClassifier:
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         logger.info(f"Initialising classifier on device: {self.device}")
 
+        import os
+        if not os.path.exists(model_path) and settings.HF_MODEL_REPO:
+            logger.info(f"Model file '{model_path}' not found locally. Downloading from Hugging Face: {settings.HF_MODEL_REPO}...")
+            try:
+                from huggingface_hub import hf_hub_download
+                downloaded_path = hf_hub_download(
+                    repo_id=settings.HF_MODEL_REPO,
+                    filename=settings.HF_MODEL_FILENAME,
+                )
+                model_path = downloaded_path
+                logger.info(f"Downloaded model from Hugging Face to: {model_path}")
+            except Exception as hf_err:
+                logger.error(f"Failed to download model from Hugging Face: {hf_err}")
+
         # ── Load checkpoint ──────────────────────────────────────────────
         checkpoint = torch.load(model_path, map_location=self.device, weights_only=False)
         state_dict = checkpoint.get("state_dict", checkpoint) if isinstance(checkpoint, dict) else checkpoint
