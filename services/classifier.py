@@ -26,16 +26,22 @@ class SkinClassifier:
 
         import os
         if not os.path.exists(model_path) and settings.HF_MODEL_REPO:
+            print(f"📦 Model file '{model_path}' not found locally.")
+            print(f"⬇️  Automatically downloading model from Hugging Face ({settings.HF_MODEL_REPO})... Please wait...")
             logger.info(f"Model file '{model_path}' not found locally. Downloading from Hugging Face: {settings.HF_MODEL_REPO}...")
             try:
                 from huggingface_hub import hf_hub_download
+                token = settings.HF_TOKEN.strip() if settings.HF_TOKEN and settings.HF_TOKEN.strip() else None
                 downloaded_path = hf_hub_download(
                     repo_id=settings.HF_MODEL_REPO,
                     filename=settings.HF_MODEL_FILENAME,
+                    token=token,
                 )
                 model_path = downloaded_path
+                print(f"✅ Model downloaded successfully from Hugging Face!")
                 logger.info(f"Downloaded model from Hugging Face to: {model_path}")
             except Exception as hf_err:
+                print(f"❌ Failed to download model from Hugging Face: {hf_err}")
                 logger.error(f"Failed to download model from Hugging Face: {hf_err}")
 
         # ── Load checkpoint ──────────────────────────────────────────────

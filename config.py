@@ -8,8 +8,9 @@ class Settings(BaseSettings):
 
     MODEL_PATH: str = "best_model.pth"
     CONFIDENCE_THRESHOLD: float = 0.6
-    HF_MODEL_REPO: str = ""
+    HF_MODEL_REPO: str = "Prabhath18/Skincare-ai"
     HF_MODEL_FILENAME: str = "best_model.pth"
+    HF_TOKEN: str = ""
 
     # System Design Rate Limiting
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = 15
